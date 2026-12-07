@@ -233,10 +233,10 @@
             <type>sample</type>
         </step-definition>
 
-        <step-definition id="sherpaPolicies" mandatory="true">
-            <heading>submit.progressbar.sherpapolicy</heading>
-            <processing-class>org.dspace.app.rest.submit.step.SherpaPolicyStep</processing-class>
-            <type>sherpaPolicy</type>
+        <step-definition id="opfPolicies" mandatory="true">
+            <heading>submit.progressbar.opfpolicy</heading>
+            <processing-class>org.dspace.app.rest.submit.step.OpenPolicyFinderPolicyStep</processing-class>
+            <type>opfPolicy</type>
         </step-definition>
 
         <!-- New step for show / mint identifiers -->

@@ -848,12 +848,24 @@
         </dependency>
 
         <dependency>
-          <groupId>com.adobe.testing</groupId>
-          <artifactId>s3mock-testcontainers</artifactId>
-          <version>4.10.0</version>
+         <groupId>com.adobe.testing</groupId>
+           <artifactId>s3mock-testcontainers</artifactId>
+           <version>4.12.4</version>
+           <scope>test</scope>
+           <exclusions>
+              <exclusion>
+                <groupId>org.testcontainers</groupId>
+                <artifactId>testcontainers</artifactId>
+              </exclusion>
+           </exclusions>
+        </dependency>
+       <!-- Override version of testcontainers used by s3mock-testcontainers (Docker 29 needs >= 2.0.2) -->
+        <dependency>
+          <groupId>org.testcontainers</groupId>
+          <artifactId>testcontainers</artifactId>
+          <version>2.0.5</version>
           <scope>test</scope>
         </dependency>
-
         <dependency>
             <groupId>com.squareup.okhttp3</groupId>
             <artifactId>mockwebserver</artifactId>

@@ -65,12 +65,11 @@
       <name-map collection-handle="2451/64459" submission-name="Settlements"/>
    </submission-map>
    <step-definitions>
-      <step-definition id="collection">
-         <heading/>
-         <type>collection</type>
-         <processing-class>org.dspace.app.rest.submit.step.CollectionStep</processing-class>
-         <type>collection</type>
-      </step-definition>
+       <step-definition id="collection">
+           <heading></heading>
+           <processing-class>org.dspace.app.rest.submit.step.CollectionStep</processing-class>
+           <type>collection</type>
+       </step-definition>
       <step-definition mandatory="true" id="traditionalpage1">
          <heading>submit.progressbar.describe.stepone</heading>
          <processing-class>org.dspace.app.rest.submit.step.DescribeStep</processing-class>
@@ -259,115 +258,151 @@
             <processing-class>org.dspace.app.rest.submit.step.DuplicateDetectionStep</processing-class>
             <type>duplicates</type>
         </step-definition>
+       <!-- Read accessibility guidelines step -->
+       <step-definition id="accessibility">
+           <heading>submit.progressbar.accessibility</heading>
+           <processing-class>org.dspace.app.rest.submit.step.AccessibilityStep</processing-class>
+           <type>accessibility</type>
+       </step-definition>
    </step-definitions>
+    <!-- The submission-definitions map lays out the detailed definition of -->
+    <!-- all the Item Submission Processes (and the ordering of their steps). -->
+    <!-- Each separate "submission-process" has a unique name as an attribute, -->
+    <!-- which matches one of the names in the process-map. One named -->
+    <!-- "submit-process" has the name "traditional"; as this name suggests, -->
+    <!-- it is the default item submission process, which gets used when -->
+    <!-- the specified collection has no correspondingly named submit-process. -->
+    <!-- -->
+    <!-- Each submit-process contains an ordered set of steps; each step -->
+    <!-- defines one "step" occurring during the process of submitting an -->
+    <!-- item. A step MUST be referenced by 'id' (it must -->
+    <!-- be defined in <step-definitions> above). -->
    <submission-definitions>
       <submission-process name="traditional">
          <step id="collection"/>
          <step id="traditionalpage1"/>
          <step id="upload"/>
          <step id="license"/>
+         <step id="accessibility"/>
       </submission-process>
       <submission-process name="Calabash">
          <step id="collection"/>
          <step id="Calabashpage1"/>
          <step id="upload"/>
          <step id="license"/>
+         <step id="accessibility"/>
       </submission-process>
       <submission-process name="DNP">
          <step id="collection"/>
          <step id="DNPpage1"/>
          <step id="upload"/>
          <step id="license"/>
+         <step id="accessibility"/>
       </submission-process>
       <submission-process name="Tandon">
          <step id="collection"/>
          <step id="Tandonpage1"/>
          <step id="upload"/>
          <step id="license"/>
+         <step id="accessibility"/>
       </submission-process>
       <submission-process name="Tandon-capstone">
          <step id="collection"/>
          <step id="Tandon-capstonepage1"/>
          <step id="upload"/>
          <step id="license"/>
+         <step id="accessibility"/>
       </submission-process>
       <submission-process name="Relics">
          <step id="collection"/>
          <step id="Relicspage1"/>
          <step id="upload"/>
          <step id="license"/>
+         <step id="accessibility"/>
       </submission-process>
       <submission-process name="SPS-capstone">
          <step id="collection"/>
          <step id="SPS-capstonepage1"/>
          <step id="upload"/>
          <step id="license"/>
+         <step id="accessibility"/>
       </submission-process>
       <submission-process name="therapy">
          <step id="collection"/>
          <step id="therapypage1"/>
          <step id="upload"/>
          <step id="license"/>
+         <step id="accessibility"/>
       </submission-process>
       <submission-process name="gallatin">
          <step id="collection"/>
          <step id="gallatinpage1"/>
          <step id="upload"/>
          <step id="license"/>
+         <step id="accessibility"/>
       </submission-process>
       <submission-process name="DataS">
          <step id="collection"/>
          <step id="DataSpage1"/>
          <step id="upload"/>
          <step id="license"/>
+         <step id="accessibility"/>
       </submission-process>
       <submission-process name="Aruna1">
          <step id="collection"/>
          <step id="Aruna1page1"/>
          <step id="upload"/>
          <step id="license"/>
+         <step id="accessibility"/>
       </submission-process>
       <submission-process name="Aruna">
          <step id="collection"/>
          <step id="Arunapage1"/>
          <step id="upload"/>
          <step id="license"/>
+         <step id="accessibility"/>
       </submission-process>
       <submission-process name="Stern">
          <step id="collection"/>
          <step id="Sternpage1"/>
          <step id="upload"/>
          <step id="license"/>
+         <step id="accessibility"/>
       </submission-process>
       <submission-process name="Collins">
          <step id="collection"/>
          <step id="Collinspage1"/>
          <step id="upload"/>
          <step id="license"/>
+         <step id="accessibility"/>
       </submission-process>
       <submission-process name="Ramlila">
          <step id="collection"/>
          <step id="Ramlilapage1"/>
          <step id="upload"/>
          <step id="license"/>
+         <step id="accessibility"/>
       </submission-process>
       <submission-process name="Laefer">
          <step id="collection"/>
          <step id="Laeferpage1"/>
          <step id="upload"/>
          <step id="license"/>
+         <step id="accessibility"/>
       </submission-process>
       <submission-process name="Jones">
          <step id="collection"/>
          <step id="Jonespage1"/>
          <step id="upload"/>
          <step id="license"/>
+         <step id="accessibility"/>
       </submission-process>
       <submission-process name="Settlements">
          <step id="collection"/>
          <step id="Settlementspage1"/>
          <step id="upload"/>
          <step id="license"/>
+         <step id="accessibility"/>
       </submission-process>
    </submission-definitions>
 </item-submission>

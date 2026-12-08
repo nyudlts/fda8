@@ -1649,6 +1649,9 @@ public class BitstreamRestControllerIT extends AbstractControllerIntegrationTest
 
     @Test
     public void restrictedBitstreamWithAccessTokenTest() throws Exception {
+        // NYU: request-a-copy is disabled in requestitem.cfg (request.item.type is not set), and access tokens
+        // are only accepted while it is enabled. Enable it for this test, as DSpace's default configuration does.
+        configurationService.setProperty("request.item.type", "all");
         context.turnOffAuthorisationSystem();
 
         EPerson eperson2 = EPersonBuilder.createEPerson(context)
@@ -1831,6 +1834,9 @@ public class BitstreamRestControllerIT extends AbstractControllerIntegrationTest
 
     @Test
     public void bitstreamInputStreamClosesWithGetRequestAndAccessTokenTest() throws Exception {
+        // NYU: request-a-copy is disabled in requestitem.cfg (request.item.type is not set), and access tokens
+        // are only accepted while it is enabled. Enable it for this test, as DSpace's default configuration does.
+        configurationService.setProperty("request.item.type", "all");
         InputStream realStream = new ByteArrayInputStream("abc".getBytes());
         InputStream spyStream = Mockito.spy(realStream);
 
@@ -1877,6 +1883,9 @@ public class BitstreamRestControllerIT extends AbstractControllerIntegrationTest
 
     @Test
     public void bitstreamInputStreamClosesWithHeadRequestAndAccessTokenTest() throws Exception {
+        // NYU: request-a-copy is disabled in requestitem.cfg (request.item.type is not set), and access tokens
+        // are only accepted while it is enabled. Enable it for this test, as DSpace's default configuration does.
+        configurationService.setProperty("request.item.type", "all");
         InputStream realStream = new ByteArrayInputStream("abc".getBytes());
         InputStream spyStream = Mockito.spy(realStream);
 

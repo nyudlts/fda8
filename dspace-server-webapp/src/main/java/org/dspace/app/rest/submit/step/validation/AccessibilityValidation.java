@@ -62,7 +62,7 @@ public class AccessibilityValidation extends AbstractValidation {
         // If not granted, add validation error
         if (!isGranted) {
             log.warn("Accessibility not acknowledged - blocking submission");
-            addError(errors, ERROR_VALIDATION_REQUIRED, "/sections/accessibility/");
+            addError(errors, ERROR_VALIDATION_REQUIRED, "/sections/" + config.getId());
         } else {
             log.info("Accessibility acknowledged - validation passed");
         }
